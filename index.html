@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galaxy Fighters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --space:#15124a; --deep:#0c0a30; --ink:#fff; --muted:#c9c6ee;
+  --sun:#ffd23f; --pink:#ff3d7f; --cyan:#35d0e6;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--space:#15124a;--deep:#0c0a30}}
+:root[data-theme="dark"]{--space:#15124a;--deep:#0c0a30}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;background:var(--deep);color:var(--ink);
+  font-family:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6;font-size:1.05rem;
+}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.5rem}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;text-align:center;
+  padding:6rem 0 5rem;
+  background:
+    radial-gradient(circle at 1.5px 1.5px, rgba(255,255,255,.55) 1.5px, transparent 2px) 0 0/90px 90px,
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,.35) 1px, transparent 1.5px) 40px 55px/60px 60px,
+    radial-gradient(ellipse at 50% 120%, var(--pink) 0, transparent 55%),
+    linear-gradient(var(--space), var(--deep));
+}
+.hero::after{ /* halftone burst */
+  content:"";position:absolute;inset:auto -10% -30% -10%;height:60%;pointer-events:none;
+  background:radial-gradient(circle, rgba(255,210,63,.45) 2px, transparent 2.5px) 0 0/16px 16px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 100%, #000, transparent 70%);
+          mask-image:radial-gradient(ellipse at 50% 100%, #000, transparent 70%);
+}
+.hero .wrap{position:relative;z-index:1}
+h1{
+  font-family:"Bangers","Impact","Arial Black",sans-serif;font-weight:400;
+  font-size:clamp(3.6rem,15vw,9.5rem);line-height:.92;letter-spacing:.03em;
+  margin:0;color:var(--sun);
+  text-shadow:.045em .045em 0 var(--pink), .09em .09em 0 var(--deep);
+  transform:rotate(-3deg);
+  animation:slam .7s cubic-bezier(.2,1.4,.4,1) both;
+}
+h1 span{display:block}
+@keyframes slam{from{transform:rotate(-3deg) scale(2.2);opacity:0}to{transform:rotate(-3deg) scale(1);opacity:1}}
+.tagline{font-size:1.25rem;margin:2.5rem auto 0;max-width:34rem;color:var(--ink)}
+.credit{margin:2rem 0 0;color:var(--muted)}
+.credit strong{color:var(--ink);font-weight:600}
+
+/* sections */
+section{padding:4.5rem 0}
+h2{font-family:"Bangers","Impact",sans-serif;font-weight:400;font-size:2.6rem;letter-spacing:.04em;margin:0 0 1rem;color:var(--cyan)}
+.about p{max-width:38rem;color:var(--muted);margin:0 0 1rem}
+.panel{background:var(--space);border:3px solid var(--sun);border-radius:6px;box-shadow:8px 8px 0 var(--pink);padding:2rem}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2.5rem 3rem}
+.people h3{margin:0;font-size:1.5rem;font-weight:600}
+.people .role{margin:.2rem 0 0;color:var(--sun);font-weight:600}
+.cta{display:inline-block;margin-top:1rem;padding:.85rem 1.6rem;background:var(--sun);color:var(--deep);font-weight:600;text-decoration:none;border-radius:4px;box-shadow:4px 4px 0 var(--pink)}
+.cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pink)}
+footer{padding:2.5rem 0 3rem;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid rgba(255,255,255,.15)}
+.tabs{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:0 0 3.5rem;padding:0;list-style:none}
+.tabs a{display:block;padding:.55rem 1.1rem;border:2px solid var(--cyan);border-radius:4px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;background:rgba(12,10,48,.6)}
+.tabs a:hover{background:var(--cyan);color:var(--deep)}
+.tabs a.buy{background:var(--sun);border-color:var(--sun);color:var(--deep);box-shadow:3px 3px 0 var(--pink)}
+button.cta{border:0;font:inherit;font-weight:600;cursor:pointer}
+.buy-list{display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem;margin-top:1.5rem}
+.buy-list .cta{margin:0}
+@media (prefers-reduced-motion:reduce){h1{animation:none}.cta{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <ul class="tabs">
+        <li><a href="#about">About</a></li>
+        <li><a href="#creators">Creators</a></li>
+        <li><a class="buy" href="#purchase">Purchase books</a></li>
+      </ul>
+    </nav>
+    <h1><span>Galaxy</span><span>Fighters</span></h1>
+    <p class="tagline">A new illustrated adventure across the stars.</p>
+    <p class="credit">Written and published by <strong>Arjun Krishnan</strong><br>Illustrated by <strong>Esteban Vasquez</strong></p>
+  </div>
+</header>
+
+<main>
+  <section class="about" id="about">
+    <div class="wrap">
+      <h2>About the book</h2>
+      <p>Galaxy Fighters is a book of heroes, battles and far-off worlds, brought to life page by page with original illustrations.</p>
+      <p>Add your own description here: who the fighters are, what’s at stake, and who the book is for.</p>
+    </div>
+  </section>
+
+  <section id="creators">
+    <div class="wrap">
+      <div class="panel">
+        <h2>The creators</h2>
+        <div class="people">
+          <div>
+            <h3>Arjun Krishnan</h3>
+            <p class="role">Author and publisher</p>
+          </div>
+          <div>
+            <h3>Esteban Vasquez</h3>
+            <p class="role">Illustrator</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="purchase">
+    <div class="wrap">
+      <h2>Purchase books</h2>
+      <div class="buy-list">
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Rise of the Giant Dog</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Serpenteen of Zerlocks</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Empire of Ashes</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Arjun Krishnan. Illustrations © Esteban Vasquez. All rights reserved.</div>
+</footer>
+</body>
+</html>
