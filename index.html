@@ -10,7 +10,7 @@
 <style>
 :root{
   --space:#15124a; --deep:#0c0a30; --ink:#fff; --muted:#c9c6ee;
-  --sun:#ffd23f; --pink:#ff3d7f; --cyan:#35d0e6;
+  --sun:#ffd23f; --pink:#ff5a1f; --cyan:#35d0e6;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -48,11 +48,11 @@ a{color:var(--cyan)}
 .hero .wrap{position:relative;z-index:1}
 h1{
   font-family:"Bangers","Impact","Arial Black",sans-serif;font-weight:400;
-  font-size:clamp(3.6rem,15vw,9.5rem);line-height:.92;letter-spacing:.03em;
+  font-size:clamp(2.6rem,10vw,6rem);line-height:.92;letter-spacing:.03em;
   margin:0;color:var(--sun);
   text-shadow:.045em .045em 0 var(--pink), .09em .09em 0 var(--deep);
   transform:rotate(-3deg);
-  animation:slam .7s cubic-bezier(.2,1.4,.4,1) both;
+  animation:slam .7s cubic-bezier(.2,1.4,.4,1) both, huespin 8s linear infinite;
 }
 h1 span{display:block}
 @keyframes slam{from{transform:rotate(-3deg) scale(2.2);opacity:0}to{transform:rotate(-3deg) scale(1);opacity:1}}
@@ -76,18 +76,90 @@ footer{padding:2.5rem 0 3rem;text-align:center;color:var(--muted);font-size:.9re
 .tabs a:hover{background:var(--cyan);color:var(--deep)}
 .tabs a.buy{background:var(--sun);border-color:var(--sun);color:var(--deep);box-shadow:3px 3px 0 var(--pink)}
 button.cta{border:0;font:inherit;font-weight:600;cursor:pointer}
-.buy-list{display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem;margin-top:1.5rem}
+.buy-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.25rem;margin-top:1.5rem}
+.buy-list .cta{text-align:center}
 .buy-list .cta{margin:0}
-@media (prefers-reduced-motion:reduce){h1{animation:none}.cta{transition:none}}
+h2{text-shadow:3px 3px 0 var(--pink)}
+.cta{transition:transform .15s}
+.buy-list .cta{box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.buy-list .cta:nth-child(5n+2){background:#ff4d4d}
+.buy-list .cta:nth-child(5n+3){background:#5ee6a8}
+.buy-list .cta:nth-child(5n+4){background:#6ec6ff}
+.buy-list .cta:nth-child(5n+5){background:#ff9f43}
+.buy-list .cta:hover{transform:scale(1.06) rotate(-2deg)}
+.rainbow{height:10px;background:linear-gradient(90deg,#ff3b3b,#ff9f43,#ffd23f,#5ee6a8,#35d0e6,#3b82ff,#ff3b3b);background-size:200% 100%;animation:slide 4s linear infinite}
+.fl{position:absolute;font-size:2rem;z-index:0;animation:float 6s ease-in-out infinite}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.5rem;margin-top:1.5rem}
+.cast figure{margin:0;text-align:center;padding:1rem;border-radius:18px;border:3px solid var(--cyan);background:rgba(53,208,230,.12)}
+.cast .bad{border-color:var(--pink);background:rgba(255,61,127,.14)}
+.cast figcaption{font-weight:600;margin-top:.5rem}
+.cast small{color:var(--muted);font-weight:400}
+.char{width:100%;max-width:9rem;height:auto;animation:bob 2.4s ease-in-out infinite}
+.cast figure:nth-child(2) .char{filter:hue-rotate(180deg);animation-delay:-.9s}
+.bad .char{animation-name:wiggle;animation-duration:1.6s}
+.cast figure:nth-child(4) .char{filter:hue-rotate(120deg)}
+@keyframes huespin{to{filter:hue-rotate(360deg)}}
+@keyframes slide{to{background-position:200% 0}}
+@keyframes float{50%{transform:translateY(-22px) rotate(15deg)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) scale(1.06)}}
+.band{position:relative;overflow:hidden;background:radial-gradient(circle at 1.5px 1.5px,rgba(255,255,255,.7) 1.5px,transparent 2px) 0 0/70px 70px,radial-gradient(circle at 50% 50%,#2a5bff 0,transparent 65%),linear-gradient(135deg,#0c0a30,#1b2cc1 50%,#0c0a30);border-block:4px solid var(--sun)}
+.band .wrap{position:relative;z-index:1}
+.catch{text-align:center;font-family:"Bangers","Impact",sans-serif;font-size:clamp(3.2rem,13vw,8.5rem);line-height:1.1;letter-spacing:.04em;margin:0;transform:rotate(-2deg)}
+.catch span{display:inline-block;margin:0 .12em;text-shadow:3px 3px 0 var(--deep);animation:bob 1.8s ease-in-out infinite}
+.catch span:nth-child(5n+1){color:var(--sun)}
+.catch span:nth-child(5n+2){color:#ff4d4d}
+.catch span:nth-child(5n+3){color:#5ee6a8}
+.catch span:nth-child(5n+4){color:#6ec6ff}
+.catch span:nth-child(5n+5){color:#ff9f43}
+.catch span:nth-child(2n){animation-delay:-.9s}
+.catch span:nth-child(3n){animation-delay:-.5s}
+.marquee{overflow:hidden;white-space:nowrap}
+.marquee span{display:inline-block;padding-left:100%;animation:marq 18s linear infinite}
+@keyframes marq{to{transform:translateX(-100%)}}
+html{scroll-behavior:smooth}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 1.5px 1.5px,rgba(255,255,255,.5) 1.5px,transparent 2px) 0 0/110px 110px,radial-gradient(circle at 1px 1px,rgba(255,210,63,.45) 1px,transparent 1.5px) 55px 40px/80px 80px;animation:twinkle 3s ease-in-out infinite alternate}
+h2{animation:huespin 10s linear infinite}
+.fl{font-size:2.6rem}
+.tabs a{transition:transform .15s}
+.tabs a:hover{transform:translateY(-3px) rotate(-2deg)}
+.tabs a.buy,.cta{animation:glow 2s ease-in-out infinite}
+.shoot{position:absolute;top:8%;left:-20%;width:130px;height:3px;background:linear-gradient(90deg,transparent,#fff);opacity:0;z-index:0;animation:shoot 5s linear infinite}
+#workers .people{display:flex;flex-wrap:wrap;gap:1rem 1.25rem}
+#workers .people>div{padding:.7rem 1.4rem;border-radius:999px;color:var(--deep);background:var(--sun);box-shadow:4px 4px 0 rgba(0,0,0,.4);animation:bob 2.6s ease-in-out infinite}
+#workers .people>div:nth-child(5n+2){background:#5ee6a8;animation-delay:-.5s}
+#workers .people>div:nth-child(5n+3){background:#6ec6ff;animation-delay:-1s}
+#workers .people>div:nth-child(5n+4){background:#ff9f43;animation-delay:-1.5s}
+#workers .people>div:nth-child(5n+5){background:#b8f040;animation-delay:-2s}
+#workers .people h3::before{content:"\2b50 "}
+.sparkle{position:fixed;pointer-events:none;font-size:1.6rem;z-index:99;animation:rise .9s ease-out forwards}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+@keyframes glow{50%{box-shadow:4px 4px 0 rgba(0,0,0,.45),0 0 22px 6px rgba(255,210,63,.8)}}
+@keyframes shoot{0%{transform:translate(0,0) rotate(25deg);opacity:0}10%{opacity:1}60%{opacity:0}100%{transform:translate(130vw,60vh) rotate(25deg);opacity:0}}
+@keyframes rise{to{transform:translateY(-90px) scale(1.6) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.cta{transition:none}}
 </style>
 </head>
 <body>
 <header class="hero">
+  <span class="shoot" aria-hidden="true"></span>
+  <span class="shoot" style="top:30%;animation-delay:-2.5s" aria-hidden="true"></span>
+  <span class="fl" style="left:28%;bottom:6%;animation-delay:-5s" aria-hidden="true">🛸</span>
+  <span class="fl" style="right:30%;top:6%;animation-delay:-1.5s" aria-hidden="true">🌙</span>
+  <span class="fl" style="right:3%;top:46%;animation-delay:-3.5s" aria-hidden="true">✨</span>
+  <span class="fl" style="left:3%;top:48%;animation-delay:-2.5s" aria-hidden="true">🪐</span>
+  <span class="fl" style="left:6%;top:14%" aria-hidden="true">🚀</span>
+  <span class="fl" style="right:8%;top:10%;animation-delay:-2s" aria-hidden="true">🪐</span>
+  <span class="fl" style="left:12%;bottom:12%;animation-delay:-4s" aria-hidden="true">⭐</span>
+  <span class="fl" style="right:14%;bottom:16%;animation-delay:-1s" aria-hidden="true">👾</span>
+  <span class="fl" style="left:46%;top:4%;animation-delay:-3s" aria-hidden="true">☄️</span>
   <div class="wrap">
     <nav aria-label="Main">
       <ul class="tabs">
         <li><a href="#about">About</a></li>
         <li><a href="#creators">Creators</a></li>
+        <li><a href="#workers">Our Workers</a></li>
+        <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdpSJF1dGRHriPlqkDeCEoBGIpw_ScvAVrkM-DionWme3-taw/viewform?usp=publish-editor" target="_blank" rel="noopener">Contact us</a></li>
         <li><a class="buy" href="#purchase">Purchase books</a></li>
       </ul>
     </nav>
@@ -96,13 +168,17 @@ button.cta{border:0;font:inherit;font-weight:600;cursor:pointer}
     <p class="credit">Written and published by <strong>Arjun Krishnan</strong><br>Illustrated by <strong>Esteban Vasquez</strong></p>
   </div>
 </header>
+<div class="rainbow"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id='beaver' viewBox='0 0 100 100'><ellipse cx='50' cy='88' rx='22' ry='9' fill='#5b3a1e'/><ellipse cx='50' cy='62' rx='26' ry='28' fill='#a0652d'/><ellipse cx='50' cy='68' rx='15' ry='18' fill='#e9c08e'/><circle cx='30' cy='28' r='8' fill='#7a4a20'/><circle cx='70' cy='28' r='8' fill='#7a4a20'/><circle cx='50' cy='40' r='24' fill='#b87333'/><circle cx='41' cy='36' r='6' fill='#fff'/><circle cx='59' cy='36' r='6' fill='#fff'/><circle cx='42' cy='37' r='3' fill='#111'/><circle cx='58' cy='37' r='3' fill='#111'/><ellipse cx='50' cy='46' rx='5' ry='3.5' fill='#3b2412'/><rect x='44' y='50' width='12' height='11' rx='2' fill='#fff' stroke='#999'/><path d='M50 50v11' stroke='#999'/></symbol>
+  <symbol id='villain' viewBox='0 0 100 100'><path d='M28 40 L22 10 L44 30Z' fill='#ffd23f'/><path d='M72 40 L78 10 L56 30Z' fill='#ffd23f'/><path d='M15 70 Q15 28 50 28 Q85 28 85 70 Q85 92 70 88 Q62 96 50 88 Q38 96 30 88 Q15 92 15 70Z' fill='#8a2be2'/><circle cx='50' cy='56' r='16' fill='#fff'/><circle cx='50' cy='57' r='7' fill='#e00'/><path d='M30 40 L68 52' stroke='#220' stroke-width='5' stroke-linecap='round'/><path d='M30 76 L38 84 L46 76 L54 84 L62 76 L70 84' stroke='#fff' fill='none' stroke-width='3'/></symbol>
+</svg>
 
 <main>
   <section class="about" id="about">
     <div class="wrap">
       <h2>About the book</h2>
       <p>Galaxy Fighters is a book of heroes, battles and far-off worlds, brought to life page by page with original illustrations.</p>
-      <p>Add your own description here: who the fighters are, what’s at stake, and who the book is for.</p>
     </div>
   </section>
 
@@ -124,6 +200,41 @@ button.cta{border:0;font:inherit;font-weight:600;cursor:pointer}
     </div>
   </section>
 
+  <section id="workers">
+    <div class="wrap">
+      <div class="panel">
+        <h2>Our Workers</h2>
+        <div class="people">
+          <div>
+            <h3>Ariella Ybarra</h3>
+          </div>
+          <div>
+            <h3>Lauren Alaniz</h3>
+          </div>
+          <div>
+            <h3>Armonee Garcia</h3>
+          </div>
+          <div>
+            <h3>Dustin Garcia</h3>
+          </div>
+          <div>
+            <h3>Daniel Morocho</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="catchphrase">
+    <span class="fl" style="left:5%;top:12%" aria-hidden="true">⚡</span>
+    <span class="fl" style="right:6%;top:10%;animation-delay:-2s" aria-hidden="true">⭐</span>
+    <span class="fl" style="left:8%;bottom:10%;animation-delay:-4s" aria-hidden="true">🚀</span>
+    <span class="fl" style="right:9%;bottom:12%;animation-delay:-1s" aria-hidden="true">💥</span>
+    <div class="wrap">
+      <p class="catch"><span>Fight</span> <span>for</span> <span>the</span> <span>stars!</span><br><span>Never</span> <span>give</span> <span>up!</span></p>
+    </div>
+  </section>
+
   <section id="purchase">
     <div class="wrap">
       <h2>Purchase books</h2>
@@ -131,13 +242,35 @@ button.cta{border:0;font:inherit;font-weight:600;cursor:pointer}
         <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Rise of the Giant Dog</a>
         <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Serpenteen of Zerlocks</a>
         <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Empire of Ashes</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Day of Phoinex</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Finding Dragons</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Universe of Pencil</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase A New Phoenix</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Return of the Serpenteen</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Herald Strikes Again</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Zerloc’s World</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase A New Teammate</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Collecting Members</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Civil War Part 1</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Civil War Part 2</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Dimension 1</a>
       </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact us</h2>
+      <a class="cta" style="background:var(--cyan)" href="https://docs.google.com/forms/d/e/1FAIpQLSdpSJF1dGRHriPlqkDeCEoBGIpw_ScvAVrkM-DionWme3-taw/viewform?usp=publish-editor" target="_blank" rel="noopener">Contact us</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Arjun Krishnan. Illustrations © Esteban Vasquez. All rights reserved.</div>
+  <div class="marquee"><span>© 2026 Arjun Krishnan. Illustrations © Esteban Vasquez. All rights reserved.</span></div>
 </footer>
+<script>
+document.addEventListener('pointerdown',function(e){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var a=['⭐','✨','🚀','💥','🪐'],s=document.createElement('span');s.className='sparkle';s.textContent=a[Math.floor(Math.random()*a.length)];s.style.left=(e.clientX-12)+'px';s.style.top=(e.clientY-12)+'px';document.body.appendChild(s);setTimeout(function(){s.remove()},950)});
+</script>
 </body>
 </html>
