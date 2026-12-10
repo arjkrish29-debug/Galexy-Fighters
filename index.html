@@ -138,12 +138,36 @@ h2{animation:huespin 10s linear infinite}
 @keyframes shoot{0%{transform:translate(0,0) rotate(25deg);opacity:0}10%{opacity:1}60%{opacity:0}100%{transform:translate(130vw,60vh) rotate(25deg);opacity:0}}
 @keyframes rise{to{transform:translateY(-90px) scale(1.6) rotate(25deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.cta{transition:none}}
+
+/* LED light strings */
+.leds{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:0;padding:1rem 1.5rem;list-style:none}
+.leds li{width:14px;height:14px;border-radius:50%;animation:ledblink 1.2s ease-in-out infinite}
+.leds li:nth-child(6n+1){background:#ff3b3b;box-shadow:0 0 14px 3px #ff3b3b}
+.leds li:nth-child(6n+2){background:#ff9f43;box-shadow:0 0 14px 3px #ff9f43}
+.leds li:nth-child(6n+3){background:#ffd23f;box-shadow:0 0 14px 3px #ffd23f}
+.leds li:nth-child(6n+4){background:#5ee6a8;box-shadow:0 0 14px 3px #5ee6a8}
+.leds li:nth-child(6n+5){background:#35d0e6;box-shadow:0 0 14px 3px #35d0e6}
+.leds li:nth-child(6n){background:#b76bff;box-shadow:0 0 14px 3px #b76bff}
+.leds li:nth-child(2n){animation-delay:-.6s}
+.leds li:nth-child(3n){animation-delay:-.3s}
+.leds li:nth-child(5n){animation-delay:-.9s}
+@keyframes ledblink{50%{opacity:.2;transform:scale(.75)}}
+/* extra neon glow effects */
+.panel{animation:panelglow 3s ease-in-out infinite}
+@keyframes panelglow{50%{box-shadow:8px 8px 0 var(--pink),0 0 30px 5px rgba(53,208,230,.5)}}
+h2{animation:huespin 10s linear infinite,h2glow 2.4s ease-in-out infinite}
+@keyframes h2glow{50%{text-shadow:3px 3px 0 var(--pink),0 0 20px 4px rgba(53,208,230,.85)}}
+.cast figure{box-shadow:0 0 16px 3px rgba(53,208,230,.35);animation:cardglow 2.6s ease-in-out infinite}
+.cast figure:nth-child(2){animation-delay:-1.3s}
+@keyframes cardglow{50%{box-shadow:0 0 30px 8px rgba(255,210,63,.6)}}
 </style>
 </head>
 <body>
 <header class="hero">
   <span class="shoot" aria-hidden="true"></span>
   <span class="shoot" style="top:30%;animation-delay:-2.5s" aria-hidden="true"></span>
+  <span class="shoot" style="top:55%;animation-delay:-4s" aria-hidden="true"></span>
+  <span class="shoot" style="top:75%;animation-delay:-1.2s" aria-hidden="true"></span>
   <span class="fl" style="left:28%;bottom:6%;animation-delay:-5s" aria-hidden="true">🛸</span>
   <span class="fl" style="right:30%;top:6%;animation-delay:-1.5s" aria-hidden="true">🌙</span>
   <span class="fl" style="right:3%;top:46%;animation-delay:-3.5s" aria-hidden="true">✨</span>
@@ -169,6 +193,7 @@ h2{animation:huespin 10s linear infinite}
   </div>
 </header>
 <div class="rainbow"></div>
+<ul class="leds" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id='beaver' viewBox='0 0 100 100'><ellipse cx='50' cy='88' rx='22' ry='9' fill='#5b3a1e'/><ellipse cx='50' cy='62' rx='26' ry='28' fill='#a0652d'/><ellipse cx='50' cy='68' rx='15' ry='18' fill='#e9c08e'/><circle cx='30' cy='28' r='8' fill='#7a4a20'/><circle cx='70' cy='28' r='8' fill='#7a4a20'/><circle cx='50' cy='40' r='24' fill='#b87333'/><circle cx='41' cy='36' r='6' fill='#fff'/><circle cx='59' cy='36' r='6' fill='#fff'/><circle cx='42' cy='37' r='3' fill='#111'/><circle cx='58' cy='37' r='3' fill='#111'/><ellipse cx='50' cy='46' rx='5' ry='3.5' fill='#3b2412'/><rect x='44' y='50' width='12' height='11' rx='2' fill='#fff' stroke='#999'/><path d='M50 50v11' stroke='#999'/></symbol>
   <symbol id='villain' viewBox='0 0 100 100'><path d='M28 40 L22 10 L44 30Z' fill='#ffd23f'/><path d='M72 40 L78 10 L56 30Z' fill='#ffd23f'/><path d='M15 70 Q15 28 50 28 Q85 28 85 70 Q85 92 70 88 Q62 96 50 88 Q38 96 30 88 Q15 92 15 70Z' fill='#8a2be2'/><circle cx='50' cy='56' r='16' fill='#fff'/><circle cx='50' cy='57' r='7' fill='#e00'/><path d='M30 40 L68 52' stroke='#220' stroke-width='5' stroke-linecap='round'/><path d='M30 76 L38 84 L46 76 L54 84 L62 76 L70 84' stroke='#fff' fill='none' stroke-width='3'/></symbol>
@@ -181,7 +206,7 @@ h2{animation:huespin 10s linear infinite}
       <p>Galaxy Fighters is a book of heroes, battles and far-off worlds, brought to life page by page with original illustrations.</p>
     </div>
   </section>
-
+<ul class="leds" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
   <section id="creators">
     <div class="wrap">
       <div class="panel">
@@ -217,13 +242,11 @@ h2{animation:huespin 10s linear infinite}
           <div>
             <h3>Dustin Garcia</h3>
           </div>
-          <div>
-            <h3>Daniel Morocho</h3>
-          </div>
         </div>
       </div>
     </div>
   </section>
+
 
   <section class="band" id="catchphrase">
     <span class="fl" style="left:5%;top:12%" aria-hidden="true">⚡</span>
@@ -247,8 +270,8 @@ h2{animation:huespin 10s linear infinite}
         <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Universe of Pencil</a>
         <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase A New Phoenix</a>
         <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Return of the Serpenteen</a>
-        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Herald Strikes Again</a>
-        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Zerloc’s World</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Harold Strikes Again</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Zerlocks’ World</a>
         <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase A New Teammate</a>
         <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Collecting Members</a>
         <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeNvYX3LgyMKx5cGzNZaKvY9kDYobsUZit2IWcrZjsmXUbq7A/viewform?usp=header" target="_blank" rel="noopener">Purchase Civil War Part 1</a>
@@ -266,11 +289,31 @@ h2{animation:huespin 10s linear infinite}
   </section>
 </main>
 
+<ul class="leds" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
 <footer>
   <div class="marquee"><span>© 2026 Arjun Krishnan. Illustrations © Esteban Vasquez. All rights reserved.</span></div>
 </footer>
 <script>
-document.addEventListener('pointerdown',function(e){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var a=['⭐','✨','🚀','💥','🪐'],s=document.createElement('span');s.className='sparkle';s.textContent=a[Math.floor(Math.random()*a.length)];s.style.left=(e.clientX-12)+'px';s.style.top=(e.clientY-12)+'px';document.body.appendChild(s);setTimeout(function(){s.remove()},950)});
+var emojis=['⭐','✨','🚀','💥','🪐'];
+function sparkle(x,y){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var s=document.createElement('span');
+  s.className='sparkle';
+  s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  s.style.left=(x-12)+'px';
+  s.style.top=(y-12)+'px';
+  document.body.appendChild(s);
+  setTimeout(function(){s.remove()},950);
+}
+document.addEventListener('pointerdown',function(e){sparkle(e.clientX,e.clientY)});
+var lastMove=0,lastX=0,lastY=0;
+document.addEventListener('pointermove',function(e){
+  var now=performance.now();
+  if(now-lastMove<70)return;
+  if(Math.hypot(e.clientX-lastX,e.clientY-lastY)<30)return;
+  lastMove=now;lastX=e.clientX;lastY=e.clientY;
+  sparkle(e.clientX,e.clientY);
+});
 </script>
 </body>
 </html>
